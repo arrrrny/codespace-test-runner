@@ -6,13 +6,17 @@ and keep your local host (and the forklift pool lanes) free.
 
 ## What's here
 
-- `.devcontainer/devcontainer.json` — Ubuntu 24.04 base, 4 CPU / 8 GB / 32 GB,
-  with git + gh preinstalled.
-- `.devcontainer/post-create.sh` — installs the Dart SDK on first boot
-  (idempotent; override with `DART_VERSION`).
+- `.devcontainer/devcontainer.json` — points `image:` at
+  `ghcr.io/arrrrny/devcontainer-dart-flutter:latest`, a warm image with **Dart +
+  Flutter already on PATH** (built + version-bumped by
+  `arrrrny/devcontainer-dart-flutter` CI). 4 CPU / 8 GB / 32 GB, sshd for
+  remote command execution.
 - `test/long_running_test.dart` — a suite whose wall time is real elapsed time
   (`TEST_COUNT` tests × `TEST_SECONDS` each), standing in for an
   integration/e2e/fuzz matrix.
+
+No post-create download: the toolchains are baked into the image, so a new
+codespace starts warm.
 
 ## Use it
 
